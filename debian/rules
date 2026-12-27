@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+
+override_dh_auto_test:
+
+override_dh_auto_install:
+	dh_install -pnumlock-tools packaging/debian/etc/default/numlock-tools etc/default
+	dh_install -pnumlock-tools packaging/debian/usr/lib/numlock-tools/numlock-apply.sh usr/lib/numlock-tools
+	dh_install -pnumlock-tools packaging/debian/usr/share/initramfs-tools/hooks/numlock-tools usr/share/initramfs-tools/hooks
+	dh_install -pnumlock-tools packaging/debian/usr/share/initramfs-tools/scripts/init-bottom/numlock-tools usr/share/initramfs-tools/scripts/init-bottom

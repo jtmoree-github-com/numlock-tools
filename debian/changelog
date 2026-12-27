@@ -1,0 +1,6 @@
+numlock-tools (1.0-1) unstable; urgency=medium
+
+  * Initial Debian/Ubuntu package.
+
+ -- numlock-tools maintainers <maintainers@example.invalid>  Sun, 27 Dec 2026 11:40:47 -0700
+

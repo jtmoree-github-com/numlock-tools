@@ -25,3 +25,13 @@ Allowed values are `on` and `off` (case-insensitive).
 - Fedora/RPM files are under `packaging/fedora/`.
 
 These files are intended to be consumed by your deb/rpm packaging process.
+
+## Build the Debian/Ubuntu package
+
+On Debian or Ubuntu:
+
+```sh
+./scripts/build-deb.sh
+```
+
+The resulting `.deb` is written in the parent directory.

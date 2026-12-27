@@ -1,0 +1,12 @@
+# Build output
+/debian/.debhelper/
+/debian/numlock-tools/
+/debian/numlock-tools.substvars
+/debian/files
+/debian/debhelper-build-stamp
+/debian/*.log
+/debian/*.substvars
+
+../numlock-tools_*.deb
+../numlock-tools_*.buildinfo
+../numlock-tools_*.changes
