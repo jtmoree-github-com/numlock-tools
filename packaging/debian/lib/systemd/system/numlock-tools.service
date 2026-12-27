@@ -1,10 +1,12 @@
 [Unit]
-Description=Configure Num Lock state for SDDM
-Before=sddm.service display-manager.service
+Description=Apply Num Lock state to Linux virtual consoles and graphical login
+Requires=ydotoold-numlock-tools.service
+After=ydotoold-numlock-tools.service sddm.service display-manager.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/lib/numlock-tools/numlock-configure.sh
+ExecCondition=/usr/lib/numlock-tools/numlock-enabled.sh
+ExecStart=/usr/lib/numlock-tools/numlock-wayland.sh
 
 [Install]
 WantedBy=multi-user.target

@@ -3,10 +3,6 @@
 set -e
 
 if [ "$1" = "configure" ]; then
-	if [ -x /usr/lib/numlock-tools/numlock-configure.sh ]; then
-		/usr/lib/numlock-tools/numlock-configure.sh
-	fi
-
 	if command -v update-initramfs >/dev/null 2>&1; then
 		update-initramfs -u
 	fi

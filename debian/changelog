@@ -1,3 +1,32 @@
+numlock-tools (1.0-5) unstable; urgency=high
+
+  * Require explicit NUMLOCK_TOOLS_ENABLED opt-in.
+  * Do not enable or start systemd services during package installation.
+  * Gate early boot and graphical runtime paths behind the opt-in.
+
+ -- numlock-tools maintainers <maintainers@example.invalid>  Sun, 27 Dec 2026 14:35:00 -0700
+
+numlock-tools (1.0-4) unstable; urgency=medium
+
+  * Restore Wayland SDDM operation.
+  * Apply NumLock by a virtual NumLock key event after SDDM starts.
+
+ -- numlock-tools maintainers <maintainers@example.invalid>  Sun, 27 Dec 2026 14:25:00 -0700
+
+numlock-tools (1.0-3) unstable; urgency=medium
+
+  * Use a late-loading SDDM drop-in so it overrides distro Wayland defaults.
+  * Apply NumLock through numlockx in the X11 SDDM greeter.
+
+ -- numlock-tools maintainers <maintainers@example.invalid>  Sun, 27 Dec 2026 14:12:00 -0700
+
+numlock-tools (1.0-2) unstable; urgency=medium
+
+  * Use numlockx with an X11 SDDM display command to avoid Wayland
+    greeter NumLock state reset.
+
+ -- numlock-tools maintainers <maintainers@example.invalid>  Sun, 27 Dec 2026 14:10:00 -0700
+
 numlock-tools (1.0-1) unstable; urgency=medium
 
   * Initial Debian/Ubuntu package.

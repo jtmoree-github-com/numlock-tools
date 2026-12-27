@@ -10,6 +10,18 @@ if [ -r "$CONFIG_FILE" ]; then
     . "$CONFIG_FILE"
 fi
 
+case "${NUMLOCK_TOOLS_ENABLED:-no}" in
+    yes|true|1|on)
+        ;;
+    no|false|0|off|"")
+        exit 0
+        ;;
+    *)
+        echo "numlock-tools: invalid NUMLOCK_TOOLS_ENABLED '${NUMLOCK_TOOLS_ENABLED:-}'" >&2
+        exit 1
+        ;;
+esac
+
 state="$(printf '%s' "${NUMLOCK_STATE:-$NUMLOCK_STATE_DEFAULT}" | tr '[:upper:]' '[:lower:]')"
 
 case "$state" in

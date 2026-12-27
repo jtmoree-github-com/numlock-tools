@@ -4,6 +4,7 @@ set -e
 
 if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
 	rm -f /etc/sddm.conf.d/10-numlock-tools.conf
+	rm -f /etc/sddm.conf.d/90-numlock-tools.conf
 fi
 
 #DEBHELPER#

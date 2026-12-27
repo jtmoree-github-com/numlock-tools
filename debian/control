@@ -8,7 +8,7 @@ Standards-Version: 4.7.2
 
 Package: numlock-tools
 Architecture: all
-Depends: initramfs-tools, kbd, ${misc:Depends}
+Depends: initramfs-tools, kbd, ydotool, ${misc:Depends}
 Description: set Num Lock state during early boot
  Configures Num Lock state for Linux virtual consoles while the
  initramfs is running. Supports Ubuntu/initramfs-tools and Fedora/dracut

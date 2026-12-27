@@ -1,0 +1,12 @@
+[Unit]
+Description=ydotool daemon for numlock-tools
+Before=numlock-tools.service
+
+[Service]
+Type=simple
+ExecCondition=/usr/lib/numlock-tools/numlock-enabled.sh
+ExecStart=/usr/bin/ydotoold --socket-path /run/ydotoold-numlock-tools.socket
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

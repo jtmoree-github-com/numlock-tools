@@ -1,13 +1,15 @@
 # numlock-tools
 
-Enable a configured numlock state (`on` or `off`) during early boot and at the
-SDDM login screen across distros.
+Safely package an opt-in Num Lock state (`on` or `off`) for early boot and the
+SDDM login screen across distros. Installing the package does not enable or
+start the integration.
 
 ## What this repository now includes
 
 - A shared runtime script that reads config and applies numlock state on Linux virtual consoles.
-- An SDDM drop-in generated from the same config.
-- A systemd oneshot service that recreates the SDDM setting before the display manager starts.
+- Sends a real NumLock key event through `ydotool` after SDDM starts, which
+  updates the actual Wayland/KWin NumLock state as well as the LED.
+- A gated systemd oneshot service for the graphical login state.
 - Ubuntu 26.10 initramfs-tools assets (hook + init-bottom script).
 - Fedora 45 dracut module assets (`95numlock-tools`).
 - Default config templates for both packaging layouts.
@@ -17,14 +19,30 @@ SDDM login screen across distros.
 Use `/etc/default/numlock-tools`:
 
 ```sh
+NUMLOCK_TOOLS_ENABLED=no
 NUMLOCK_STATE=on
 ```
 
 Allowed values are `on` and `off` (case-insensitive).
 
-The package writes `/etc/sddm.conf.d/10-numlock-tools.conf` from this setting.
-The setting is recreated on every boot before SDDM starts, so no manual
-NumLock setup is required.
+The package does nothing unless `NUMLOCK_TOOLS_ENABLED` is set to `yes`, `true`,
+`on`, or `1`. Its services are not enabled or started during installation.
+
+After reviewing the setting, enable it explicitly:
+
+```sh
+sudo sed -i 's/^NUMLOCK_TOOLS_ENABLED=.*/NUMLOCK_TOOLS_ENABLED=yes/' \
+  /etc/default/numlock-tools
+sudo systemctl enable --now ydotoold-numlock-tools.service numlock-tools.service
+```
+
+To disable it immediately:
+
+```sh
+sudo systemctl disable --now numlock-tools.service ydotoold-numlock-tools.service
+sudo sed -i 's/^NUMLOCK_TOOLS_ENABLED=.*/NUMLOCK_TOOLS_ENABLED=no/' \
+  /etc/default/numlock-tools
+```
 
 ## Packaging layout
 
