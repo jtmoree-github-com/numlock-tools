@@ -1,3 +1,11 @@
+numlock-tools (1.0-6) unstable; urgency=high
+
+  * Remove automatic initramfs rebuilds and update triggers.
+  * Rebuild initramfs only during explicit opt-in.
+  * Skip the initramfs hook while integration is disabled.
+
+ -- numlock-tools maintainers <maintainers@example.invalid>  Sun, 27 Dec 2026 14:55:00 -0700
+
 numlock-tools (1.0-5) unstable; urgency=high
 
   * Require explicit NUMLOCK_TOOLS_ENABLED opt-in.

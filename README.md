@@ -34,6 +34,7 @@ After reviewing the setting, enable it explicitly:
 sudo sed -i 's/^NUMLOCK_TOOLS_ENABLED=.*/NUMLOCK_TOOLS_ENABLED=yes/' \
   /etc/default/numlock-tools
 sudo systemctl enable --now ydotoold-numlock-tools.service numlock-tools.service
+sudo update-initramfs -u
 ```
 
 To disable it immediately:
@@ -42,7 +43,11 @@ To disable it immediately:
 sudo systemctl disable --now numlock-tools.service ydotoold-numlock-tools.service
 sudo sed -i 's/^NUMLOCK_TOOLS_ENABLED=.*/NUMLOCK_TOOLS_ENABLED=no/' \
   /etc/default/numlock-tools
+sudo update-initramfs -u
 ```
+
+The package does not rebuild initramfs on install, upgrade, or removal. The
+hook copies early-boot support into initramfs only while the opt-in is enabled.
 
 ## Packaging layout
 

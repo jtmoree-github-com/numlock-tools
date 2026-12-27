@@ -15,6 +15,21 @@ prereqs)
     ;;
 esac
 
+CONFIG_FILE="/etc/default/numlock-tools"
+
+if [ -r "$CONFIG_FILE" ]; then
+    # shellcheck disable=SC1090
+    . "$CONFIG_FILE"
+fi
+
+case "${NUMLOCK_TOOLS_ENABLED:-no}" in
+    yes|true|1|on)
+        ;;
+    *)
+        exit 0
+        ;;
+esac
+
 . /usr/share/initramfs-tools/hook-functions
 
 copy_exec /usr/bin/setleds /usr/bin
