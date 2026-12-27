@@ -1,0 +1,10 @@
+[Unit]
+Description=Configure Num Lock state for SDDM
+Before=sddm.service display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/numlock-tools/numlock-configure.sh
+
+[Install]
+WantedBy=multi-user.target
