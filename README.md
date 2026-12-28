@@ -6,10 +6,9 @@ start the integration.
 
 ## What this repository now includes
 
-- A shared runtime script that reads config and applies numlock state on Linux virtual consoles.
-- Sends a real NumLock key event through `ydotool` after SDDM starts, which
-  updates the actual Wayland/KWin NumLock state as well as the LED.
-- A gated systemd oneshot service for the graphical login state.
+- A shared runtime script that applies Num Lock on Linux virtual consoles.
+- Persistent SDDM and KDE configuration derived from the same setting.
+- No systemd service, virtual keyboard daemon, or graphical key simulation.
 - Ubuntu 26.10 initramfs-tools assets (hook + init-bottom script).
 - Fedora 45 dracut module assets (`95numlock-tools`).
 - Default config templates for both packaging layouts.
@@ -24,23 +23,23 @@ NUMLOCK_STATE=on
 ```
 
 Allowed values are `on` and `off` (case-insensitive).
+`NUMLOCK_STATE` applies uniformly to Linux virtual consoles, SDDM, and KDE.
 
 The package does nothing unless `NUMLOCK_TOOLS_ENABLED` is set to `yes`, `true`,
-`on`, or `1`. Its services are not enabled or started during installation.
+`on`, or `1`. It installs no systemd service and starts no background process.
 
 After reviewing the setting, enable it explicitly:
 
 ```sh
 sudo sed -i 's/^NUMLOCK_TOOLS_ENABLED=.*/NUMLOCK_TOOLS_ENABLED=yes/' \
   /etc/default/numlock-tools
-sudo systemctl enable --now ydotoold-numlock-tools.service numlock-tools.service
+sudo dpkg-reconfigure numlock-tools
 sudo update-initramfs -u
 ```
 
 To disable it immediately:
 
 ```sh
-sudo systemctl disable --now numlock-tools.service ydotoold-numlock-tools.service
 sudo sed -i 's/^NUMLOCK_TOOLS_ENABLED=.*/NUMLOCK_TOOLS_ENABLED=no/' \
   /etc/default/numlock-tools
 sudo update-initramfs -u
