@@ -1,0 +1,65 @@
+numlock-tools (1.0-9) unstable; urgency=high
+
+  * Remove systemd, ydotool, and graphical key-simulation services.
+  * Configure console, SDDM, and KDE state once from the opt-in config.
+
+ -- numlock-tools maintainers <maintainers@example.invalid>  Sun, 27 Dec 2026 18:40:00 -0700
+
+numlock-tools (1.0-8) unstable; urgency=high
+
+  * Remove separate SDDM and KDE state parameters.
+  * Apply NUMLOCK_STATE consistently to consoles, SDDM, and KDE.
+
+ -- numlock-tools maintainers <maintainers@example.invalid>  Sun, 27 Dec 2026 18:35:00 -0700
+
+numlock-tools (1.0-7) unstable; urgency=high
+
+  * Restore the SDDM/KDE configuration step before graphical NumLock setup.
+  * Support separate NUMLOCK_SDDM_STATE and NUMLOCK_KDE_STATE values.
+  * Send a real key event for both on and off states.
+
+ -- numlock-tools maintainers <maintainers@example.invalid>  Sun, 27 Dec 2026 18:30:00 -0700
+
+numlock-tools (1.0-6) unstable; urgency=high
+
+  * Remove automatic initramfs rebuilds and update triggers.
+  * Rebuild initramfs only during explicit opt-in.
+  * Skip the initramfs hook while integration is disabled.
+
+ -- numlock-tools maintainers <maintainers@example.invalid>  Sun, 27 Dec 2026 14:55:00 -0700
+
+numlock-tools (1.0-5) unstable; urgency=high
+
+  * Require explicit NUMLOCK_TOOLS_ENABLED opt-in.
+  * Do not enable or start systemd services during package installation.
+  * Gate early boot and graphical runtime paths behind the opt-in.
+
+ -- numlock-tools maintainers <maintainers@example.invalid>  Sun, 27 Dec 2026 14:35:00 -0700
+
+numlock-tools (1.0-4) unstable; urgency=medium
+
+  * Restore Wayland SDDM operation.
+  * Apply NumLock by a virtual NumLock key event after SDDM starts.
+
+ -- numlock-tools maintainers <maintainers@example.invalid>  Sun, 27 Dec 2026 14:25:00 -0700
+
+numlock-tools (1.0-3) unstable; urgency=medium
+
+  * Use a late-loading SDDM drop-in so it overrides distro Wayland defaults.
+  * Apply NumLock through numlockx in the X11 SDDM greeter.
+
+ -- numlock-tools maintainers <maintainers@example.invalid>  Sun, 27 Dec 2026 14:12:00 -0700
+
+numlock-tools (1.0-2) unstable; urgency=medium
+
+  * Use numlockx with an X11 SDDM display command to avoid Wayland
+    greeter NumLock state reset.
+
+ -- numlock-tools maintainers <maintainers@example.invalid>  Sun, 27 Dec 2026 14:10:00 -0700
+
+numlock-tools (1.0-1) unstable; urgency=medium
+
+  * Initial Debian/Ubuntu package.
+
+ -- numlock-tools maintainers <maintainers@example.invalid>  Sun, 27 Dec 2026 11:40:47 -0700
+

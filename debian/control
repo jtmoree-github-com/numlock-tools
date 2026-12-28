@@ -1,0 +1,15 @@
+Source: numlock-tools
+Section: utils
+Priority: optional
+Maintainer: numlock-tools maintainers <maintainers@example.invalid>
+Rules-Requires-Root: no
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+
+Package: numlock-tools
+Architecture: all
+Depends: initramfs-tools, kbd, ${misc:Depends}
+Description: set Num Lock state during early boot
+ Configures Num Lock state for Linux virtual consoles while the
+ initramfs is running. Supports Ubuntu/initramfs-tools and Fedora/dracut
+ layouts, with the Debian package providing the initramfs-tools integration.

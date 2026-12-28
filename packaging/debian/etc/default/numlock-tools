@@ -1,1 +1,4 @@
+# Numlock integration is opt-in. Set this to "yes" before reconfiguring the
+# package to change any console, SDDM, or KDE keyboard state.
+NUMLOCK_TOOLS_ENABLED=no
 NUMLOCK_STATE=on

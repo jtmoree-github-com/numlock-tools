@@ -1,0 +1,11 @@
+#!/bin/sh
+
+set -e
+
+if [ "$1" = "configure" ] && [ -x /usr/lib/numlock-tools/numlock-configure.sh ]; then
+	/usr/lib/numlock-tools/numlock-configure.sh
+fi
+
+#DEBHELPER#
+
+exit 0
